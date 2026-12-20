@@ -8,6 +8,7 @@ import edu.wpi.first.wpilibj.simulation.DCMotorSim;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Intake extends SubsystemBase {
@@ -40,6 +41,14 @@ public class Intake extends SubsystemBase {
 
     public void stop() {
         motor.stopMotor();
+    }
+
+    public Command runIntakeCommand() {
+        return startEnd(this::intake, this::stop);
+    }
+
+    public Command reverseIntakeCommand() {
+        return startEnd(this::outtake, this::stop);
     }
 
     @Override

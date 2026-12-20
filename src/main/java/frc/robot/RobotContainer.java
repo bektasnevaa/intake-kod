@@ -1,33 +1,28 @@
 package frc.robot;
-
 import frc.robot.subsystems.intake.Intake;
-import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
-import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.Constants.OperatorConstants;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+
 
 public class RobotContainer {
 
-  private final Intake intake = new Intake();
+    private final Intake intake = new Intake();
 
-  private final CommandPS5Controller controller = new CommandPS5Controller(0);
+    private final CommandXboxController controller =
+      new CommandXboxController(OperatorConstants.kDriveControllerPort);
 
-  public RobotContainer() {
-    configureButtonBindings();
+    public RobotContainer() {
+        configureBindings();
+    }
+
+    private void configureBindings() {
+      controller.b().whileTrue(intake.runIntakeCommand());
+      controller.a().whileTrue(intake.reverseIntakeCommand());
+    }
+
+    public Command getAutonomousCommand() {
+        return null;
+    }
+
   }
-
-  private void configureButtonBindings() {
-
-    controller.R1()
-        .onTrue(Commands.runOnce(intake::intake, intake))
-        .onFalse(Commands.runOnce(intake::stop, intake));
-
-    controller.L1()
-        .onTrue(Commands.runOnce(intake::outtake, intake))
-        .onFalse(Commands.runOnce(intake::stop, intake));
-
-  }
-
-  public Command getAutonomousCommand() {
-    return null;
-  }
-}
